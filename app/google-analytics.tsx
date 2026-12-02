@@ -14,8 +14,10 @@ export default function GoogleAnalytics() {
     const analyticsWindow = window as AnalyticsWindow;
 
     analyticsWindow.dataLayer = analyticsWindow.dataLayer || [];
-    analyticsWindow.gtag = (...args: unknown[]) => {
-      analyticsWindow.dataLayer?.push(args);
+    analyticsWindow.gtag = function () {
+      analyticsWindow.dataLayer?.push(
+        arguments as unknown as unknown[]
+      );
     };
 
     analyticsWindow.gtag("js", new Date());
